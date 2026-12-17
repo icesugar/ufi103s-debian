@@ -1,5 +1,11 @@
 # 更新记录
 
+## 未发布
+
+- 新增 Python WebUI 服务：监听 `0.0.0.0:80`、开机自启、默认密码 `1`，登录后支持修改密码。
+- WebUI 直接读取并操作 systemd、ModemManager 与 NetworkManager，可切换短信转发/蜂窝上网模式，并扫描、连接外部 Wi-Fi。
+- WebUI 应用状态只持久化登录密码；工作模式和 Wi-Fi 不维护副本，人工通过 Debian 命令修改后会实时反映。
+
 ## v2.2.0 - 2026-09-22
 
 - 发布配套的 Android sparse rootfs 和 GPT／启动链／boot 基础包；rootfs 内不包含任何单机备份。

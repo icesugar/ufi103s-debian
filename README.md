@@ -15,6 +15,7 @@
 
 - **Debian 12 (Bookworm)**：精简纯净，开机自启 WCNSS Wi-Fi 驱动与 USB Gadget。
 - **开箱即用网络**：默认启用 USB RNDIS DHCP 网关 (`192.168.68.1`) 与 Wi-Fi AP 热点 (`10.42.0.1`)。
+- **WebUI 可视化管理**：Python 服务监听 `0.0.0.0:80` 并开机自启，可切换工作模式、扫描并连接外部 Wi-Fi、修改登录密码。
 - **蜂窝与短信双模**：
   - 默认由 ModemManager + NetworkManager 管理 4G 蜂窝数据连接。
   - 内置 `ufi103s-modemmanager` 工具，一键释放 AT/QMI 端口供 **VoCat** 独占转发短信，不影响 Wi-Fi 与 USB DHCP。
@@ -33,6 +34,7 @@
 | **Wi-Fi 密码** | `12345678` | WPA2-PSK |
 | **SSH 账号 / 密码** | `user` / `1` | 仅允许从 USB 与 Wi-Fi 接入，已屏蔽外网蜂窝口 SSH |
 | **Root 提权** | `sudo -i` | 密码同样为 `1` |
+| **WebUI 登录密码** | `1` | `http://192.168.68.1`，登录后立即修改 |
 
 > [!WARNING]
 > 默认密码 `1` 与热点密码为公开默认值，部署到公开或不受信任网络前请务必及时修改！
@@ -129,6 +131,22 @@ EDL="$EDL" ./scripts/flash-edl-full-emmc.sh \
 ```
 写入完成后设备会自动重启。等待 1-2 分钟后，插入 USB 即可通过 `ssh user@192.168.68.1` 登录！
 
+### 第五步：部署 WebUI
+
+使用仓库脚本把 WebUI 安装到已启动的 Debian 12 设备；重复部署会更新程序并保留现有 WebUI 密码：
+
+```bash
+./scripts/deploy-webui.sh user@192.168.68.1
+```
+
+脚本会提示输入设备 SSH 密码和 `sudo` 密码（默认均为 `1`）。完成后通过 USB 地址打开：
+
+```text
+http://192.168.68.1
+```
+
+WebUI 默认登录密码为 `1`，首次登录后请立即修改。它可以直接切换蜂窝上网/VoCat 短信转发模式，也可以扫描并连接外部路由器 Wi-Fi；**配置 Wi-Fi 时建议通过 USB 访问**，避免替换当前热点后浏览器连接中断。详细说明见 [WebUI 使用与安全说明](docs/WEBUI.md)。
+
 ---
 
 ## 🛠️ 初始化后常用管理命令
@@ -152,6 +170,8 @@ sudo ufi103s-modemmanager enable
 
 ### 3. 配置 Wi-Fi 连接至外部路由器 (客户端模式)
 如需让设备连接家里的路由器 Wi-Fi 上网：
+
+可通过 WebUI 直接扫描并连接，也可继续使用以下命令行流程。WebUI 不会另存 Wi-Fi 状态，人工执行命令后的结果同样会显示在页面中。
 ```bash
 # 1. 删除默认的 AP 热点
 nmcli connection delete WIFI
@@ -186,6 +206,7 @@ sudo userdel -r user
 | :--- | :--- |
 | 📖 **[完整刷机手册 (docs/FLASHING.md)](docs/FLASHING.md)** | 详尽的环境依赖、安全校验机制、同机二次重刷 (`--reflash-debian`) 及强刷说明 |
 | 💬 **[短信与 VoCat 排错指南 (docs/SMS_TROUBLESHOOTING.md)](docs/SMS_TROUBLESHOOTING.md)** | 常见运营商 SIM 卡短信实测结果、AT 状态码自检及端口独占说明 |
+| 🌐 **[WebUI 使用与安全说明 (docs/WEBUI.md)](docs/WEBUI.md)** | 安装、登录、模式切换、Wi-Fi 连接、状态来源与密码文件说明 |
 | 🖥️ **[KVM / virt-manager USB 穿透 (docs/KVM_USB.md)](docs/KVM_USB.md)** | 解决虚拟化环境下 9008 与 Debian RNDIS 切换时的 USB 重枚举穿透问题 |
 | 🔬 **[Debian 12 构建记录 (docs/DEBIAN12.md)](docs/DEBIAN12.md)** | 历史根文件系统修改、DTB 补丁、Firmware 提取与打包过程 |
 | 📝 **[故障排查与复盘 (docs/POSTMORTEM.md)](docs/POSTMORTEM.md)** | 历史红灯不开机、基带未就绪、DTB 内存节点缺失等问题的踩坑复盘 |

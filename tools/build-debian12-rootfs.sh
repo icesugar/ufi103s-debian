@@ -124,6 +124,7 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 sim_script="$script_dir/openstick-sim-changer.sh"
 sparse_tool="$script_dir/android_sparse.py"
 usb_ssh_assets="$script_dir/../assets/usb-ssh"
+webui_assets="$script_dir/../assets/webui"
 if [[ ! -s "$sim_script" ]]; then
     echo "缺少 SIM 修复脚本：$sim_script" >&2
     exit 1
@@ -137,6 +138,14 @@ for name in usb.nmconnection 20-ufi103s-usb.conf ufi103s-wifi.conf ufi103s-usb-s
     ufi103s-modemmanager.sh; do
     if [[ ! -s "$usb_ssh_assets/$name" ]]; then
         echo "缺少 USB/SSH 初始化资产：$usb_ssh_assets/$name" >&2
+        exit 1
+    fi
+done
+for name in install.sh data.json ufi103s-webui.service server.py \
+    ufi103s_webui/__init__.py ufi103s_webui/auth.py ufi103s_webui/system_control.py \
+    static/index.html static/base.css static/app.css static/app.js static/favicon.svg; do
+    if [[ ! -s "$webui_assets/$name" ]]; then
+        echo "缺少 WebUI 资产：$webui_assets/$name" >&2
         exit 1
     fi
 done
@@ -180,6 +189,10 @@ fi
 
 echo "安装 MPSS firmware 与 SIM 修复……"
 "${privilege[@]}" mount -o loop,rw -- "$raw_image" "$mount_dir"
+if [[ ! -x "$mount_dir/usr/bin/python3" ]]; then
+    echo '源镜像缺少 /usr/bin/python3，无法部署 WebUI。' >&2
+    exit 1
+fi
 if [[ -L "$mount_dir/etc/systemd/system/NetworkManager.service" ]]; then
     echo '源镜像屏蔽了 NetworkManager，拒绝构建。' >&2
     exit 1
@@ -235,6 +248,11 @@ for obsolete in mobian-setup-usb-network.service mobian-ssh-keygen.service mobia
         "${privilege[@]}" rm -- "$old_link"
     fi
 done
+
+echo "安装开机自启 WebUI……"
+# 构建发布镜像时总是恢复公开默认密码，避免把源镜像中的个人 WebUI 密码带入发布包。
+"${privilege[@]}" /bin/sh "$webui_assets/install.sh" \
+    --root "$mount_dir" --reset-password
 
 echo "清理基础镜像中的预生成身份和历史记录……"
 "${privilege[@]}" rm -f -- "$mount_dir"/etc/ssh/ssh_host_*_key "$mount_dir"/etc/ssh/ssh_host_*_key.pub
