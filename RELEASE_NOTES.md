@@ -15,7 +15,7 @@
 > **刷机重要警示**：
 > 1. 本 Release 提供的 `.img` 为 **rootfs 分区镜像**而非整盘镜像，**切勿直接执行 `edl wf rootfs-*.img`**！
 > 2. 刷机前必须使用脚本对当前设备进行**全盘备份**，再使用仓库工具组装出带有当前设备独立射频校准（`fsc/fsg/modemst1/modemst2`）的整盘镜像进行 9008 写入。
-> 3. 详细刷机步骤请严格遵照 [📖 9008 全盘刷机指南](https://github.com/maomomo-eth/ufi103s-debian/blob/main/docs/FLASHING.md)。
+> 3. 详细刷机步骤请严格遵照 [📖 9008 全盘刷机指南](https://github.com/icesugar/ufi103s-debian/blob/main/docs/FLASHING.md)。
 
 ---
 
@@ -47,7 +47,7 @@
 
 ## 📖 相关文档
 
-- [项目主页与快速上手 (README)](https://github.com/maomomo-eth/ufi103s-debian/blob/main/README.md)
-- [9008 备份与刷机指南 (FLASHING.md)](https://github.com/maomomo-eth/ufi103s-debian/blob/main/docs/FLASHING.md)
-- [VoCat 短信与基带排错指南 (SMS_TROUBLESHOOTING.md)](https://github.com/maomomo-eth/ufi103s-debian/blob/main/docs/SMS_TROUBLESHOOTING.md)
-- [KVM / 虚拟机 USB 穿透说明 (KVM_USB.md)](https://github.com/maomomo-eth/ufi103s-debian/blob/main/docs/KVM_USB.md)
+- [项目主页与快速上手 (README)](https://github.com/icesugar/ufi103s-debian/blob/main/README.md)
+- [9008 备份与刷机指南 (FLASHING.md)](https://github.com/icesugar/ufi103s-debian/blob/main/docs/FLASHING.md)
+- [VoCat 短信与基带排错指南 (SMS_TROUBLESHOOTING.md)](https://github.com/icesugar/ufi103s-debian/blob/main/docs/SMS_TROUBLESHOOTING.md)
+- [KVM / 虚拟机 USB 穿透说明 (KVM_USB.md)](https://github.com/icesugar/ufi103s-debian/blob/main/docs/KVM_USB.md)

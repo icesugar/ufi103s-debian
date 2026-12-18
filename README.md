@@ -83,7 +83,7 @@ graph LR
 
 ### 第一步：准备文件与进入 9008 (EDL)
 
-1. 从 [v2.2.0 Release](https://github.com/maomomo-eth/ufi103s-debian/releases/tag/v2.2.0) 下载：
+1. 从 [v2.2.0 Release](https://github.com/icesugar/ufi103s-debian/releases/tag/v2.2.0) 下载：
    - 基础包：`ufi103s-debian-v2.2.0-base.tar.gz`
    - 系统镜像：`rootfs-debian12-usb-wifi-ssh-vocat-mm-wifi.img`
 2. 按住棒子 **SIM 卡槽旁的按键** 并插入电脑 USB（或在原系统下运行 `adb reboot edl`）。

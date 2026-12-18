@@ -39,7 +39,7 @@
 - **虚拟机用户注意**：若在 KVM / virt-manager 下操作，USB 重新枚举时需动态映射，详见 [KVM USB 映射说明](KVM_USB.md)。
 
 ### 1.2 下载官方 Release 资产
-从 [v2.2.0 Release](https://github.com/maomomo-eth/ufi103s-debian/releases/tag/v2.2.0) 下载以下两份文件，并解压基础包：
+从 [v2.2.0 Release](https://github.com/icesugar/ufi103s-debian/releases/tag/v2.2.0) 下载以下两份文件，并解压基础包：
 - `ufi103s-debian-v2.2.0-base.tar.gz`（包含 GPT、启动链、boot 镜像及 SHA256SUMS）
 - `rootfs-debian12-usb-wifi-ssh-vocat-mm-wifi.img`（Debian 12 根文件系统 sparse 镜像）
 
